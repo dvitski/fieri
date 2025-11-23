@@ -1,0 +1,45 @@
+{
+	"schemaVersion": 1,
+	"id": "fieri",
+	"version": "${version}",
+	"name": "Fieri",
+	"description": "Adds objective note tasks.",
+	"authors": [
+		"dvitski"
+	],
+	"contact": {
+		"homepage": "https://dvitski.cc",
+        "sources": "https://github.com/dvitski/fieri",
+        "issues": "https://github.com/dvitski/fieri/issues"
+	},
+	"license": "MIT",
+	"icon": "assets/fieri/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			{
+				"value": "cc.dvitski.fieri.Fieri",
+				"adapter": "kotlin"
+			}
+		],
+		"client": [
+			{
+				"value": "cc.dvitski.fieri.client.FieriClient",
+				"adapter": "kotlin"
+			}
+		]
+	},
+	"mixins": [
+        "fieri.mixins.json",
+		{
+			"config": "fieri.client.mixins.json",
+			"environment": "client"
+		}
+	],
+    "accessWidener": "fieri.accesswidener",
+	"depends": {
+		"minecraft": "~1.21.10",
+		"fabric-api": "*",
+		"fabric-language-kotlin": "*"
+	}
+}
